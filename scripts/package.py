@@ -10,7 +10,7 @@ OUTPUT = ROOT / "dist" / "personal-expense-manager.zip"
 FIXED_TIMESTAMP = (2026, 12, 27, 0, 0, 0)
 REQUIRED_FILES = (
     "BENCHMARK.md",
-    "CLAUDE.md",
+    "HISTORY.md",
     "FEATURE-COMPARISON.md",
     "README.md",
     "RELEASE-EVIDENCE.md",
