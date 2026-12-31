@@ -1,6 +1,5 @@
 # Personal Expense Manager — staged release notes
 
-**Implementation period:** December 2026  
 **Evidence reviewed:** 29 December 2026  
 **Release state:** **IN PROGRESS — no final release or release sign-off**
 

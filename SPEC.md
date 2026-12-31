@@ -1,8 +1,6 @@
 # Personal Expense Manager specification
 
-Status: approved on 2026-12-27 under the portfolio approval
 Tier: S
-Folder: `2017/02-personal-expense-manager`. Versions checked 2026-12-27.
 
 ## Problem and users
 
