@@ -6,7 +6,7 @@ A Python desktop ledger stores household transactions in SQLite. Split entries a
 
 [Regression test](https://github.com/MohitDesabathina/personal-expense-manager/blob/fcb24670d4db9b1c52ae0ddad82280670faf1f39/tests/test_ledger_core.py#L56) · A statement page ending inside a split transaction must still account for all its entries.
 
-> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
+> **Project history.** The [staged release notes](https://github.com/MohitDesabathina/personal-expense-manager/blob/1674295cdd3dc8f7112c11af2d7aef49dc5023ef/RELEASE-NOTES.md#L3) date implementation to December 2026. The 2017 milestones are reconstructed. Published on GitHub in December 2026. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 In Register, select an asset or liability and choose **Check statement**. Enter the inclusive closing date
 and the signed balance in the ledger currency. For example, enter -45.25 for a card debt of 45.25.
@@ -17,7 +17,7 @@ errors. The check saves no statement data and never changes, clears or removes e
 
 A local, single-user desktop ledger for exact personal accounting, CSV statement imports, recurring entries, rollover budgets, monthly reports, and encrypted backups.
 
-**Performance limits.** Startup, verification speed and UI responsiveness can fall short of the targets on Windows. See [test coverage](STATUS.md) and [benchmark data](BENCHMARK.md).
+**Windows release check.** The tested candidate missed three targets for startup, verification time and UI responsiveness. The release check remained blocked. See [test coverage](STATUS.md) and [benchmark data](BENCHMARK.md).
 
 ## Features
 
