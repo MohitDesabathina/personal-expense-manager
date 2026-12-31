@@ -34,3 +34,22 @@ jobs:
       - run: python -m ruff check pem tests scripts
       - run: python -m mypy
       - run: python -m pytest tests/test_money.py tests/test_ledger.py tests/test_ledger_core.py tests/test_invariants.py tests/test_recurrence.py tests/test_rollover.py tests/test_import.py tests/test_backup.py
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:requirements.windows-x64.lock)" == "91f509714b5298ec121f1203eb84611b3c0a59ca" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [requirements.windows-x64.lock](https://github.com/MohitDesabathina/personal-expense-manager/blob/557efd4669368ed7a522f87f4908b5757cb3ec60/requirements.windows-x64.lock) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2017-01-18, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [pytest 9.2.0](https://github.com/MohitDesabathina/personal-expense-manager/blob/557efd4669368ed7a522f87f4908b5757cb3ec60/requirements.windows-x64.lock#L45) | [2026-10-27](https://pypi.org/project/pytest/9.2.0/#files) | [PyPI upload](https://pypi.org/pypi/pytest/9.2.0/json) |
+
+          RELEASES
+          else
+            echo "requirements.windows-x64.lock changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
