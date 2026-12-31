@@ -2,7 +2,7 @@
 
 ## Final release check · 29 December 2026
 
-Windows x64, 12 logical processors, 16,845,889,536 physical bytes. 100,000 synthetic entries, 248,750 splits. Raw microsecond samples, command arguments and environment under workspace release-check/02 café r3. See STATUS.md for exact commands and tree identity.
+Windows x64, 12 logical processors, 16,845,889,536 physical bytes. 100,000 synthetic entries, 248,750 splits. The final raw files, command arguments and environment were stored in the local workspace `release-check/02 café r3`. That directory is absent from this checkout. Earlier runs have inline samples below. Historical commands use project-relative paths for portability. See STATUS.md for exact commands and tree identity.
 
 | Workload | n | p50 ms | p95 ms | p99 ms | max ms | Result |
 |---|---|---|---|---|---|---|
@@ -102,11 +102,11 @@ All three processes exited `0`. Complete raw observations, environment metadata 
 - Harness correction: the first full chain stopped before producing one-row final evidence because shorter probe imports had intentionally left durable import observations behind after their test transactions were deleted. The one-row workload now copies the source ledger once per invocation, removes only earlier synthetic `One row …` observations and links inside that disposable copy outside the timed samples, then removes the work copy. The source ledger is unchanged. This preserves the application's deliberate deleted-import history; the stopped runs were measurement errors, not target misses or app changes.
 - No target miss remains in this measurement set. Retain the new regression tests and rerun every target at an actual release commit; this working-tree result is not release sign-off.
 
-## Exact commands, exits and every raw observation
+## Project-relative commands, exits and raw observations
 
 ### save: Save one split entry
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run save`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run save`
 
 Process exit `0`; n=500; p50=8930 µs; p95=10291 µs; p99=14055 µs; max=32484 µs; result=PASS.
 
@@ -180,7 +180,7 @@ Raw observations in execution order (integer microseconds):
 
 ### register: Open first 200 register rows
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run register`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run register`
 
 Process exit `0`; n=100; p50=94761 µs; p95=104933 µs; p99=123225 µs; max=132479 µs; result=PASS.
 
@@ -204,7 +204,7 @@ Raw observations in execution order (integer microseconds):
 
 ### budget: Budget screen, 40 categories
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run budget`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run budget`
 
 Process exit `0`; n=100; p50=105741 µs; p95=125390 µs; p99=140241 µs; max=146573 µs; result=PASS.
 
@@ -228,7 +228,7 @@ Raw observations in execution order (integer microseconds):
 
 ### report: Monthly report with charts
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run report`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run report`
 
 Process exit `0`; n=100; p50=587239 µs; p95=632463 µs; p99=655301 µs; max=662262 µs; result=PASS.
 
@@ -252,7 +252,7 @@ Raw observations in execution order (integer microseconds):
 
 ### import5000: Import 5,000 rows
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run import5000`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run import5000`
 
 Process exit `0`; n=100; p50=287903 µs; p95=317517 µs; p99=361102 µs; max=368848 µs; result=PASS.
 
@@ -276,7 +276,7 @@ Raw observations in execution order (integer microseconds):
 
 ### import1: Import one row
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run import1`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run import1`
 
 Process exit `0`; n=500; p50=14542 µs; p95=16185 µs; p99=19415 µs; max=23219 µs; result=PASS.
 
@@ -350,7 +350,7 @@ Raw observations in execution order (integer microseconds):
 
 ### backup: Encrypted backup with check
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run backup`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run backup`
 
 Process exit `0`; n=100; p50=1713764 µs; p95=1779743 µs; p99=1831234 µs; max=1835749 µs; result=PASS.
 
@@ -374,7 +374,7 @@ Raw observations in execution order (integer microseconds):
 
 ### restore: Encrypted restore
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run restore`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run restore`
 
 Process exit `0`; n=100; p50=1495140 µs; p95=1552436 µs; p99=1567867 µs; max=1617789 µs; result=PASS.
 
@@ -398,7 +398,7 @@ Raw observations in execution order (integer microseconds):
 
 ### startup: Run to usable Tk window
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run startup`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run startup`
 
 Process exit `0`; n=100; p50=2467629 µs; p95=2557871 µs; p99=2643556 µs; max=2733674 µs; result=PASS.
 
@@ -440,7 +440,7 @@ Raw observations in execution order (integer microseconds):
 
 ### argon2-64: Argon2id 64 MiB
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run argon2-64`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run argon2-64`
 
 Process exit `0`; n=20; p50=80372 µs; p95=90895 µs; p99=95233 µs; max=95233 µs; result=PASS.
 
@@ -454,7 +454,7 @@ Raw observations in execution order (integer microseconds):
 
 ### argon2-256: Argon2id 256 MiB
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run argon2-256`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run argon2-256`
 
 Process exit `0`; n=20; p50=361250 µs; p95=425736 µs; p99=435896 µs; max=435896 µs; result=PASS.
 
@@ -468,7 +468,7 @@ Raw observations in execution order (integer microseconds):
 
 ### argon2-1024: Argon2id 1,024 MiB
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark.py' run argon2-1024`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark.py run argon2-1024`
 
 Process exit `0`; n=20; p50=1564211 µs; p95=1913711 µs; p99=2034668 µs; max=2034668 µs; result=PASS.
 
@@ -482,7 +482,7 @@ Raw observations in execution order (integer microseconds):
 
 ### heartbeat: real Tk import and backup
 
-Command: `'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\.venv\Scripts\python.exe' 'C:\Users\Owner\Documents\kimi\tasks\2026-12-27\22-25-55-3db1ac5d\applications\2017\02-personal-expense-manager\scripts\benchmark_window.py'`
+Command: `.\.venv\Scripts\python.exe .\scripts\benchmark_window.py`
 
 Process exit `0`; imports=10; backups=10; result=PASS; final book check=PASS.
 

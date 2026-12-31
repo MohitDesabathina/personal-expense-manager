@@ -1,5 +1,9 @@
 # Personal Expense Manager
 
+A Python desktop ledger stores household transactions in SQLite. Split entries allocate a payment across accounts, and a statement check compares the recorded balance with a supplied closing figure on a chosen date.
+
+[Implementation](pem/service.py) · [Tests](tests/test_ledger_core.py) · [Specification](SPEC.md) · [Screenshot](docs/screenshot-light.png)
+
 In Register, select an asset or liability and choose **Check statement**. Enter the inclusive closing date
 and the signed balance in the ledger currency. For example, enter -45.25 for a card debt of 45.25.
 Enter compares and Escape closes. The check includes pending entries recorded through that day.
@@ -240,3 +244,7 @@ The rollback journal uses `synchronous=EXTRA`, foreign keys are enabled, and a 2
 - Power-loss durability is not tested or claimed.
 
 See [test coverage](STATUS.md), [performance measurements](BENCHMARK.md), [the feature comparison](FEATURE-COMPARISON.md), [dependency advisories](SECURITY-AUDIT.md) and [third-party licenses](THIRD-PARTY-NOTICES.md).
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
