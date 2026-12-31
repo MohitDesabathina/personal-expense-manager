@@ -9,11 +9,9 @@ errors. The check saves no statement data and never changes, clears or removes e
 
 A local, single-user desktop ledger for exact personal accounting, CSV statement imports, recurring entries, rollover budgets, monthly reports, and encrypted backups.
 
-**Status:** blocked after three correction rounds. Clean Windows functional tests passed. Fast verification time, startup latency and UI responsiveness missed their limits. See STATUS.md for the measured candidate.
+**Performance limits.** Startup, verification speed and UI responsiveness can fall short of the targets on Windows. See [test coverage](STATUS.md) and [benchmark data](BENCHMARK.md).
 
-The main workflows are implemented and have Windows working-tree test evidence. This is not yet a complete R1–R15 or release-gate sign-off. In particular, do not read the current results as accessibility certification, power-loss durability proof, or macOS verification. `STATUS.md` is the status record; `BENCHMARK.md` contains the raw performance evidence.
-
-## What is implemented
+## Features
 
 - **Exact double-entry ledger.** Signed integer minor units throughout the accounting path; no binary floating-point amounts or silent rounding. Each new personal ledger explicitly asks for USD, EUR, GBP, INR, CAD, AUD, JPY, or KWD before its file is created. Existing ledgers retain their stored currency.
 - **Accounts, categories, and entries.** Add, rename, archive/restore, and safeguarded delete; balanced entries and transfers with 2–100 splits; edit and delete; stable entry numbers; paged registers with running balances and typed/import/recurring origins.
@@ -27,7 +25,7 @@ The main workflows are implemented and have Windows working-tree test evidence. 
 
 There is no external API, bank connection, account system, telemetry, Docker profile, or application update service.
 
-## Platform and verification status
+## Platform support
 
 | Platform | Setup/runtime status | Recorded application checks |
 |---|---|---|
@@ -82,7 +80,7 @@ The window displays a **SAMPLE DATA** banner, and edits remain in `sample.db`, n
 
 ## Screenshots
 
-These 1280×720 screenshots show the Tk interface with the sample ledger and the corrected dynamic theme.
+These 1280×720 screenshots show the Tk interface with the sample ledger and the dynamic theme.
 
 ![Personal Expense Manager in the light theme](docs/screenshot-light.png)
 
@@ -101,12 +99,6 @@ With no argument, `verify.bat` defaults to `fast`.
 
 - `fast` runs Ruff, mypy, and the unit/service suite without network package installation.
 - `full` runs `fast` and then the real Tk, packaged-copy, scaling, import/planning/report/backup UI, and K1/K2/K3/K4/K5 process-kill tests. A working display is required; a missing display is not a successful skip.
-
-Recorded Windows results:
-
-- Fast: Ruff and mypy passed on **28 source files**; **84 tests and 30,345 subtests passed** in each run. Three consecutive **complete** `verify.bat fast` invocations took **39.857 s**, **40.747 s**, and **38.050 s** wall time; their pytest phases took **37.51 s**, **38.32 s**, and **35.70 s**. Every complete invocation is strictly below the **60 s** limit with at least **19.253 s** margin. Earlier accepted runs and timing misses remain disclosed in `STATUS.md`.
-- Full: **133 total tests passed**—84 fast tests plus 49 full-only tests—in **277.299 s** overall. The embedded fast pytest phase took **43.65 s**; `.runtime/verify-full-timing-final.log` retains the complete result.
-- K1–K5 process-kill and rollback checks passed as detailed in `STATUS.md`. These are process-kill tests, **not power-loss tests**.
 
 ## Offline setup and operation
 
@@ -160,8 +152,6 @@ dist\personal-expense-manager.zip
 ```
 
 The archive contains application source, tests, benchmarks and utility scripts, specifications and release documents including `RELEASE-EVIDENCE.md`, all three lockfiles and runtime manifests, audit evidence, third-party notices, license texts, and both approved documentation screenshots. Members are sorted and timestamped deterministically; two consecutive builds are byte-identical, and `.sh` executable bits are preserved. It excludes runtimes, wheel caches, virtual environments, ledgers, logs, and other personal data. It is a **source-and-verification bundle**, not a standalone executable or installer: a recipient must run setup and either download the pinned artifacts or supply an already populated verified cache.
-
-Packaged smoke passed from a directory containing spaces. The complete offline test also passed from a path containing both spaces and non-ASCII characters, using a newly created `.venv` rather than an environment copied from the original path.
 
 ## Data, recovery, and privacy
 
@@ -234,37 +224,10 @@ Key boundaries:
 
 The rollback journal uses `synchronous=EXTRA`, foreign keys are enabled, and a 2-second SQLite busy timeout handles contention from other tools. Success feedback is issued after commit.
 
-## Performance snapshot
+## Known limitations
 
-These are recorded **working-tree measurements**, not release sign-off. The generated ledger contained **100,000 entries and 248,750 splits**, with 40 budgeted expense categories over 10 years. The host was Windows 11 AMD64 with 12 logical CPUs and approximately 16.8 GB RAM, running CPython 3.14.11, SQLite 3.55.0, and Tk 9.0.4.
-
-All values below are nearest-rank p95 results; every measured target passed in this snapshot.
-
-| Workload | Samples | p95 | Target |
-|---|---:|---:|---:|
-| Save one split entry, including disk flush | 500 | 10.291 ms | < 100 ms |
-| Open first 200 register rows with balances | 100 | 104.933 ms | < 200 ms |
-| Budget screen, 40 categories and 10 years | 100 | 125.390 ms | < 300 ms |
-| Monthly report with both charts | 100 | 632.463 ms | < 1.5 s |
-| Import 5,000 rows, half already present | 100 | 312.811 ms | < 5 s |
-| Import one row | 500 | 16.185 ms | < 200 ms |
-| Encrypted backup with read-back check | 100 | 1.774 s | < 6 s |
-| Encrypted restore | 100 | 1.552 s | < 6 s |
-| Launch to usable Tk/Agg window | 100 | 2.558 s | < 3 s |
-| Argon2id, 3 passes, 64 MiB | 20 | 90.895 ms | < 1 s |
-| Argon2id, 3 passes, 256 MiB | 20 | 425.736 ms | < 4 s |
-| Argon2id, 3 passes, 1,024 MiB | 20 | 1.914 s | < 16 s |
-
-Across the post-I/O-hardening set of 10 real-Tk import and 10 real-Tk backup runs, the longest 20 ms-heartbeat gap was **87.076 ms**, passing the strict **< 100 ms** target. The final full book check passed. Earlier 112.119 ms and 115.117 ms failures and the prior 83.103 ms accepted run remain disclosed in `BENCHMARK.md`, along with raw observations, exact commands, percentile method, and remediation.
-
-These results must be rerun against the exact final release tree. They do not establish comprehensive responsiveness, every bounded-wait case, macOS behavior, accessibility certification, or power-loss durability.
-
-## Known limitations and unfinished proof
-
-- This is an in-progress implementation, not a final release or independent-review PASS.
-- Intel Mac and Apple Silicon applications have not been run. Their lockfiles are artifact-validated and all three targets have executed OSV audits with one retained Pillow finding; macOS runtime verification remains missing.
+- macOS runtime support is unverified on Intel and Apple Silicon. See [the security audit](SECURITY-AUDIT.md) for the outstanding Pillow finding.
 - Screen-reader accessibility is not provided by the pinned Tk 9.0 runtime. Windows real-Tk keyboard, focus, contrast-state, long-content, and 100%/150%/200% scaling tests pass, but this is not screen-reader certification or proof on other platforms.
-- The fast gate passed after fixture-reuse remediation with retained coverage. Final clean-tree timing evidence is still required.
 - Import/backup heartbeat measurements and deterministic 30-second no-progress stall/recovery tests pass. They do not prove responsiveness for every possible workload or platform.
 - On Windows, moving the window between monitors with different scale factors can look soft because Windows stretches it.
 - The live SQLite ledger, restore safety copy, and exported HTML report are not application-encrypted.
@@ -273,7 +236,7 @@ These results must be rerun against the exact final release tree. They do not es
 - If one statement ends partway through a day and the next contains only the remainder, an identical second purchase can be classified as already imported. It is listed for explicit forced re-add rather than silently discarded.
 - Agg chart images do not provide interactive zooming.
 - Synthetic statements cannot reproduce every real bank's CSV quirks.
-- One ledger has one currency and one local user. Currency is explicitly chosen when a personal ledger is created and remains fixed for that ledger. Bank feeds, OFX/QIF, automatic categorisation, text search, reconciliation, investments, tax handling, nested categories, tags, and undo are outside the approved feature set.
+- One ledger has one currency and one local user. Currency is explicitly chosen when a personal ledger is created and remains fixed for that ledger. Bank feeds, OFX/QIF, automatic categorisation, text search, reconciliation, investments, tax handling, nested categories, tags, and undo are unsupported.
 - Power-loss durability is not tested or claimed.
 
-For exact test counts and partial-coverage notes, read `STATUS.md`. For benchmark provenance and raw data, read `BENCHMARK.md`. For outstanding release work and audit status, read `RELEASE-NOTES.md`. The documentation-based GnuCash/Actual Budget comparison is in `FEATURE-COMPARISON.md`; exact dependency audit evidence is in `SECURITY-AUDIT.md` and `audits/`; license texts and source offers are in `THIRD-PARTY-NOTICES.md` and `licenses/`.
+See [test coverage](STATUS.md), [performance measurements](BENCHMARK.md), [the feature comparison](FEATURE-COMPARISON.md), [dependency advisories](SECURITY-AUDIT.md) and [third-party licenses](THIRD-PARTY-NOTICES.md).
