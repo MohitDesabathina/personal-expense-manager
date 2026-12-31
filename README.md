@@ -2,7 +2,11 @@
 
 A Python desktop ledger stores household transactions in SQLite. Split entries allocate a payment across accounts, and a statement check compares the recorded balance with a supplied closing figure on a chosen date.
 
-[Implementation](pem/service.py) · [Tests](tests/test_ledger_core.py) · [Specification](SPEC.md) · [Screenshot](docs/screenshot-light.png)
+[Implementation](pem/service.py) · [Tests](tests/test_ledger_core.py) · [Specification](SPEC.md) · [Screenshot](docs/screenshot-light.png) · [CI runs](https://github.com/MohitDesabathina/personal-expense-manager/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/personal-expense-manager/blob/fcb24670d4db9b1c52ae0ddad82280670faf1f39/tests/test_ledger_core.py#L56) · A statement page ending inside a split transaction must still account for all its entries.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 In Register, select an asset or liability and choose **Check statement**. Enter the inclusive closing date
 and the signed balance in the ledger currency. For example, enter -45.25 for a card debt of 45.25.
@@ -244,7 +248,3 @@ The rollback journal uses `synchronous=EXTRA`, foreign keys are enabled, and a 2
 - Power-loss durability is not tested or claimed.
 
 See [test coverage](STATUS.md), [performance measurements](BENCHMARK.md), [the feature comparison](FEATURE-COMPARISON.md), [dependency advisories](SECURITY-AUDIT.md) and [third-party licenses](THIRD-PARTY-NOTICES.md).
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
